@@ -159,6 +159,9 @@ const base = {
                 },
             ],
         }),
+        new webpack.ProvidePlugin({
+            Buffer: ['buffer', 'Buffer'],
+        }),
     ],
 };
 
