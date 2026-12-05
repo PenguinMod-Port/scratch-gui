@@ -17,6 +17,7 @@ import { openSplashModal } from '../reducers/modals';
 import log from './log';
 
 import SettingsStore from '../editor-settings/settings-store-singleton';
+import { updateSettingsStore } from '../reducers/editor-settings-store.js';
 
 /**
  * List of fonts that could be used by security prompts.
@@ -57,6 +58,7 @@ const vmManagerHOC = function (WrappedComponent) {
 
                 // perfect place to load settings!
                 SettingsStore.readLocalStorage();
+                this.props.onUpdateStore();
                 if (!this.props.isPlayerOnly && SettingsStore.store.splashModal) {
                     this.props.onOpenSplashModal();
                 }
@@ -146,7 +148,8 @@ const vmManagerHOC = function (WrappedComponent) {
         projectId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
         username: PropTypes.string,
         vm: PropTypes.instanceOf(VM).isRequired,
-        onOpenSplashModal: PropTypes.func
+        onOpenSplashModal: PropTypes.func,
+        onUpdateStore: PropTypes.func
     };
 
     const mapStateToProps = state => {
@@ -169,7 +172,8 @@ const vmManagerHOC = function (WrappedComponent) {
         onLoadedProject: (loadingState, canSave) =>
             dispatch(onLoadedProject(loadingState, canSave, true)),
         onSetProjectUnchanged: () => dispatch(setProjectUnchanged()),
-        onOpenSplashModal: () => dispatch(openSplashModal())
+        onOpenSplashModal: () => dispatch(openSplashModal()),
+        onUpdateStore: () => dispatch(updateSettingsStore())
     });
 
     // Allow incoming props to override redux-provided props. Used to mock in tests.
