@@ -32,7 +32,8 @@ class PaintEditorWrapper extends React.Component {
             this.props.name !== nextProps.name ||
             this.props.theme !== nextProps.theme ||
             this.props.customStageSize !== nextProps.customStageSize ||
-            this.state.fonts !== nextState.fonts;
+            this.state.fonts !== nextState.fonts ||
+            this.props.settingsStore !== nextProps.settingsStore;
     }
     componentWillUnmount () {
         this.props.vm.runtime.fontManager.off('change', this.handleUpdateFonts);
@@ -83,6 +84,7 @@ class PaintEditorWrapper extends React.Component {
                 customFonts={this.state.fonts}
                 width={this.props.customStageSize.width}
                 height={this.props.customStageSize.height}
+                settingsStore={this.props.settingsStore}
             />
         );
     }
@@ -123,7 +125,8 @@ const mapStateToProps = (state, {selectedCostumeIndex}) => {
         selectedCostumeIndex: index,
         theme: state.scratchGui.theme.theme,
         vm: state.scratchGui.vm,
-        zoomLevelId: targetId
+        zoomLevelId: targetId,
+        settingsStore: state.scratchGui.settingsStore
     };
 };
 

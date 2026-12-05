@@ -14,9 +14,12 @@ import {STAGE_DISPLAY_SIZES, STAGE_SIZE_MODES} from '../../lib/layout-constants'
 
 import fullScreenIcon from './icon--fullscreen.svg';
 import unFullScreenIcon from './icon--unfullscreen.svg';
+import popoutStageIcon from './icon--popout-stage.svg';
+import popinStageIcon from './icon--popin-stage.svg';
 import largeStageIcon from '!../../lib/tw-recolor/build!./icon--large-stage.svg';
 import smallStageIcon from '!../../lib/tw-recolor/build!./icon--small-stage.svg';
 import fullStageIcon from '!../../lib/tw-recolor/build!./icon--full-stage.svg';
+import hiddenStageIcon from '!../../lib/tw-recolor/build!./icon--hidden-stage.svg';
 import settingsIcon from './icon--settings.svg';
 
 import styles from './stage-header.css';
@@ -24,6 +27,11 @@ import styles from './stage-header.css';
 import FullscreenAPI from '../../lib/tw-fullscreen-api';
 
 const messages = defineMessages({
+    popoutStageMessage: {
+        defaultMessage: 'Popout stage to new window',
+        description: 'Button to move the stage into a seperate, dedicated, window',
+        id: 'pm.gui.stageHeader.popout'
+    },
     largeStageSizeMessage: {
         defaultMessage: 'Switch to large stage',
         description: 'Button to change stage size to large',
@@ -38,6 +46,11 @@ const messages = defineMessages({
         defaultMessage: 'Switch to full stage',
         description: 'Button to change stage size to its full size',
         id: 'tw.stageHeader.full'
+    },
+    hiddenStageSizeMessage: {
+        defaultMessage: 'Switch to hidden stage',
+        description: 'Button to change stage size to hide the stage',
+        id: 'pm.gui.stageHeader.full'
     },
     fullScreenMessage: {
         defaultMessage: 'Enter full screen mode',
@@ -68,6 +81,7 @@ const StageHeaderComponent = function (props) {
         customStageSize,
         showFixedLargeSize,
         isFullScreen,
+        isPoppedOut,
         isPlayerOnly,
         onKeyPress,
         onSetStageFullScreen,
@@ -75,16 +89,20 @@ const StageHeaderComponent = function (props) {
         onSetStageLarge,
         onSetStageSmall,
         onSetStageFull,
+        onPopoutStage,
+        onPopinStage,
+        onSetStageHidden,
         onOpenSettings,
         isEmbedded,
         stageSize,
         stageSizeMode,
+        stageSizeOverride,
         vm
     } = props;
 
     let header = null;
 
-    const stageDimensions = getStageDimensions(stageSize, customStageSize, isFullScreen || isEmbedded);
+    const stageDimensions = getStageDimensions(stageSize, customStageSize, isFullScreen || isEmbedded, stageSizeOverride);
 
     if (isFullScreen || isEmbedded) {
         const settingsButton = isEmbedded && enableSettingsButton ? (
@@ -165,6 +183,13 @@ const StageHeaderComponent = function (props) {
                     <ToggleButtons
                         buttons={[
                             {
+                                handleClick: onSetStageHidden,
+                                icon: hiddenStageIcon,
+                                iconClassName: styles.stageButtonIcon,
+                                isSelected: stageSizeMode === STAGE_SIZE_MODES.hidden,
+                                title: props.intl.formatMessage(messages.hiddenStageSizeMessage)
+                            },
+                            {
                                 handleClick: onSetStageSmall,
                                 icon: smallStageIcon,
                                 iconClassName: styles.stageButtonIcon,
@@ -195,7 +220,7 @@ const StageHeaderComponent = function (props) {
             <Box
                 className={styles.stageHeaderWrapper}
                 // + 2 px because the stage will have 2 pixels of border around it
-                style={{minWidth: `${Math.max(stageDimensions.width, getMinWidth(stageSize)) + 2}px`}}
+                style={{ minWidth: `${Math.max(stageDimensions.width, getMinWidth(stageSize, stageSizeOverride)) + 2}px` }}
             >
                 <Box className={styles.stageMenuWrapper}>
                     <Controls
@@ -206,21 +231,52 @@ const StageHeaderComponent = function (props) {
                         className={styles.stageSizeRow}
                         key="editor" // addons require the HTML element to be not be re-used by in-editor buttons
                     >
-                        {stageControls}
-                        <div>
-                            <Button
-                                className={styles.stageButton}
-                                onClick={onSetStageFullScreen}
-                            >
-                                <img
-                                    alt={props.intl.formatMessage(messages.fullStageSizeMessage)}
-                                    className={styles.stageButtonIcon}
-                                    draggable={false}
-                                    src={fullScreenIcon}
-                                    title={props.intl.formatMessage(messages.fullscreenControl)}
-                                />
-                            </Button>
-                        </div>
+                        {isPoppedOut && stageSizeOverride
+                            ? (<div className={styles.settingsButton}>
+                                    <Button
+                                        className={styles.popoutButton}
+                                        onClick={onPopinStage}
+                                    >
+                                        <img
+                                            alt={props.intl.formatMessage(messages.popoutStageMessage)}
+                                            className={styles.stageButtonIcon}
+                                            draggable={false}
+                                            src={popinStageIcon}
+                                            title={props.intl.formatMessage(messages.popoutStageMessage)}
+                                        />
+                                    </Button>
+                                </div>) 
+                            : (<>
+                                {stageControls}
+                                {!isPlayerOnly ? <div className={styles.settingsButton}>
+                                    <Button
+                                        className={styles.popoutButton}
+                                        onClick={isPoppedOut ? onPopinStage : onPopoutStage}
+                                    >
+                                        <img
+                                            alt={props.intl.formatMessage(messages.popoutStageMessage)}
+                                            className={styles.stageButtonIcon}
+                                            draggable={false}
+                                            src={isPoppedOut ? popinStageIcon : popoutStageIcon}
+                                            title={props.intl.formatMessage(messages.popoutStageMessage)}
+                                        />
+                                    </Button>
+                                </div> : null}
+                                {!isPoppedOut ? <div>
+                                    <Button
+                                        className={styles.stageButton}
+                                        onClick={onSetStageFullScreen}
+                                    >
+                                        <img
+                                            alt={props.intl.formatMessage(messages.fullStageSizeMessage)}
+                                            className={styles.stageButtonIcon}
+                                            draggable={false}
+                                            src={fullScreenIcon}
+                                            title={props.intl.formatMessage(messages.fullscreenControl)}
+                                        />
+                                    </Button>
+                                </div> : null}
+                            </>)}
                     </div>
                 </Box>
             </Box>
@@ -250,6 +306,7 @@ StageHeaderComponent.propTypes = {
     onSetStageLarge: PropTypes.func.isRequired,
     onSetStageSmall: PropTypes.func.isRequired,
     onSetStageFull: PropTypes.func.isRequired,
+    onSetStageHidden: PropTypes.func.isRequired,
     onOpenSettings: PropTypes.func.isRequired,
     isEmbedded: PropTypes.bool.isRequired,
     stageSize: PropTypes.oneOf(Object.keys(STAGE_DISPLAY_SIZES)),
