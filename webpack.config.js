@@ -163,6 +163,9 @@ const base = {
             Buffer: ['buffer', 'Buffer'],
         }),
     ],
+    snapshot: {
+        managedPaths: [],
+    }
 };
 
 if (!process.env.CI) {
