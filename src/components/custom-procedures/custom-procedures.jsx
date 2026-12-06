@@ -229,6 +229,32 @@ const CustomProcedures = props => {
                     className={styles.optionCard}
                     role="button"
                     tabIndex="0"
+                    onClick={props.onAddUpvar}
+                >
+                    <img
+                        className={styles.optionIcon}
+                        src={emptyInputIcon}
+                        draggable={false}
+                    />
+                    <div className={styles.optionTitle}>
+                        <FormattedMessage
+                            defaultMessage="Add an input"
+                            description="Label for button to add an number/text/other input"
+                            id="gui.customProcedures.addAnInputNumberText"
+                        />
+                    </div>
+                    <div className={styles.optionDescription}>
+                        <FormattedMessage
+                            defaultMessage="upvar"
+                            description="Description of the branch input type"
+                            id="pm.gui.customProcedures.upvarType"
+                        />
+                    </div>
+                </div>
+                <div
+                    className={styles.optionCard}
+                    role="button"
+                    tabIndex="0"
                     onClick={props.onAddLabel}
                 >
                     <img
@@ -418,6 +444,7 @@ CustomProcedures.propTypes = {
     global: PropTypes.bool.isRequired,
     forceOutput: PropTypes.number.isRequired,
     onAddCommand: PropTypes.func.isRequired,
+    onAddUpvar: PropTypes.func.isRequired,
     onAddLabel: PropTypes.func.isRequired,
     onAddTextNumber: PropTypes.func.isRequired,
     onCancel: PropTypes.func.isRequired,

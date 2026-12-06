@@ -12,6 +12,7 @@ class CustomProcedures extends React.Component {
         bindAll(this, [
             'handleAddLabel',
             'handleAddCommand',
+            'handleAddUpvar',
             'handleAddArgument',
             'handleToggleWarp',
             'handleToggleTerminal',
@@ -154,6 +155,11 @@ class CustomProcedures extends React.Component {
             this.mutationRoot.addCommandExternal();
         }
     }
+    handleAddUpvar () {
+        if (this.mutationRoot) {
+            this.mutationRoot.addUpvarExternal();
+        }
+    }
     handleAddArgument (type) {
         if (this.mutationRoot) {
             this.mutationRoot.addArgumentExternal(type);
@@ -225,6 +231,7 @@ class CustomProcedures extends React.Component {
                 global={this.state.global}
                 forceOutput={this.state.forceOutput}
                 onAddCommand={this.handleAddCommand}
+                onAddUpvar={this.handleAddUpvar}
                 onAddLabel={this.handleAddLabel}
                 onAddTextNumber={this.handleAddArgument}
                 onCancel={this.handleCancel}
