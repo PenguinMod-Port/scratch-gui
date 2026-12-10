@@ -16,6 +16,7 @@ class CustomProcedures extends React.Component {
             'handleToggleWarp',
             'handleToggleTerminal',
             'handleToggleGlobal',
+            'handleToggleExternal',
             'handleForceOutput',
             'handleSetProcColor',
             'handleCustomColorChange',
@@ -28,6 +29,7 @@ class CustomProcedures extends React.Component {
             warp: false,
             terminal: false,
             global: false,
+            external: false,
             forceOutput: 0,
             color: '#000000'
         };
@@ -120,6 +122,7 @@ class CustomProcedures extends React.Component {
             global: this.mutationRoot.getGlobal(),
             forceOutput: this.mutationRoot.getForceOutput(),
             terminal: this.mutationRoot.isTerminal_,
+            external: !this.mutationRoot.inputsInline,
             color: this.mutationRoot.procColour_.startsWith("#") ? this.mutationRoot.procColour_ : "#000000"
         });
 
@@ -135,6 +138,8 @@ class CustomProcedures extends React.Component {
                 this.mutationRoot.setNextStatement(false);
                 this.mutationRoot.setPreviousStatement(false);
             }
+
+            this.mutationRoot.setInputsInline(!this.state.external);
         });
     }
     handleCancel () {
@@ -185,7 +190,14 @@ class CustomProcedures extends React.Component {
             this.mutationRoot.updateDisplay_();
             this.setState({terminal: newTerminal});
         }
-    } 
+    }
+    handleToggleExternal () {
+        if (this.mutationRoot) {
+            const newExternal = this.mutationRoot.inputsInline;
+            this.mutationRoot.setInputsInline(!newExternal);
+            this.setState({external: newExternal});
+        }
+    }
     handleForceOutput (value) {
         if (this.mutationRoot) {
             this.mutationRoot.setForceOutput(value);
@@ -223,6 +235,7 @@ class CustomProcedures extends React.Component {
                 warp={this.state.warp}
                 terminal={this.state.terminal}
                 global={this.state.global}
+                external={this.state.external}
                 forceOutput={this.state.forceOutput}
                 onAddCommand={this.handleAddCommand}
                 onAddLabel={this.handleAddLabel}
@@ -232,6 +245,7 @@ class CustomProcedures extends React.Component {
                 onToggleWarp={this.handleToggleWarp}
                 onToggleTerminal={this.handleToggleTerminal}
                 onToggleGlobal={this.handleToggleGlobal}
+                onToggleExternal={this.handleToggleExternal}
                 onForceOutput={this.handleForceOutput}
                 setProcColor={this.handleSetProcColor}
                 onCustomColorChange={this.handleCustomColorChange}
