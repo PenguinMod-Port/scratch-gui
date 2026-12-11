@@ -910,7 +910,11 @@ const sensing = function (isInitialSetup, isStage, targetId, colour) {
         </block>
         ${isStage ? '' : `
             ${blockSeparator}
-            <block type="sensing_setdragmode" />
+            <block type="sensing_setSpriteDraggable">
+                <value name="DRAGGABLE">
+                    <shadow type="checkbox" />
+                </value>
+            </block>
             <block type="sensing_getdragmode" />
         `}
         ${blockSeparator}
