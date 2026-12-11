@@ -7,6 +7,7 @@ export default Object.fromEntries([
     "cascadeProcedureColors",
     "categoryReordering",
     "commentColors",
+    "disableEditorDrag",
     "disableExpandables",
     "hexagonalRoundness",
     "hideLists",

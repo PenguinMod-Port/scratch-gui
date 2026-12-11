@@ -78,6 +78,7 @@ class EditorSettingsModal extends React.Component {
                         <SettingsWrapper setting={settings.splashModal} />
                         <Separator />
                         <SettingsWrapper setting={settings.stageLeft} />
+                        <SettingsWrapper setting={settings.disableEditorDrag} />
                         <Separator />
                         <SettingsWrapper setting={settings.projectBlockCounter} />
                         <Separator />
