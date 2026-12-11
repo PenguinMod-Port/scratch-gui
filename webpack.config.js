@@ -57,6 +57,9 @@ const base = {
                 { from: /^\/addons\/?$/, to: "/addons.html" },
             ],
         },
+        client: {
+            overlay: false
+        }
     },
     output: {
         library: "GUI",
