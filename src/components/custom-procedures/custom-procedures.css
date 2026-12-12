@@ -72,8 +72,8 @@
 /* "Run without screen refresh" row */
 .checkbox-row {
     margin-top: 1rem;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: auto auto;
     gap: 0.5rem;
 }
 

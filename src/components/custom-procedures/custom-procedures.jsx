@@ -359,6 +359,17 @@ const CustomProcedures = props => {
                     />
                 </label>
                 <label>
+                    <input
+                        checked={props.external}
+                        type="checkbox"
+                        onChange={props.onToggleExternal}
+                    />
+                    <FormattedMessage
+                        defaultMessage="External inputs by default"
+                        id="gui.customProcedures.external"
+                    />
+                </label>
+                <label>
                     <FormattedMessage
                         defaultMessage="Shape: "
                         description="Label for forced output shapes"
@@ -416,6 +427,7 @@ CustomProcedures.propTypes = {
     warp: PropTypes.bool.isRequired,
     terminal: PropTypes.bool.isRequired,
     global: PropTypes.bool.isRequired,
+    external: PropTypes.bool.isRequired,
     forceOutput: PropTypes.number.isRequired,
     onAddCommand: PropTypes.func.isRequired,
     onAddLabel: PropTypes.func.isRequired,
@@ -425,6 +437,7 @@ CustomProcedures.propTypes = {
     onToggleWarp: PropTypes.func.isRequired,
     onToggleTerminal: PropTypes.func.isRequired,
     onToggleGlobal: PropTypes.func.isRequired,
+    onToggleExternal: PropTypes.func.isRequired,
     onForceOutput: PropTypes.func.isRequired,
     setProcColor: PropTypes.func.isRequired,
     onCustomColorChange: PropTypes.func.isRequired,
