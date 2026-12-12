@@ -204,7 +204,7 @@ importers:
         specifier: github:PenguinMod-Port/scratch-audio#develop
         version: https://codeload.github.com/PenguinMod-Port/scratch-audio/tar.gz/975463be10fde436970309f3235fb3c3bf941b6d
       scratch-blocks:
-        specifier: github:PenguinMod-Port/scratch-blocks#develop-builds
+        specifier: github:PenguinMod-Port/scratch-blocks#develop
         version: https://codeload.github.com/PenguinMod-Port/scratch-blocks/tar.gz/d18dc96f4001b5512a968ca957242accd795f4d6
       scratch-paint:
         specifier: github:PenguinMod-Port/scratch-paint#develop

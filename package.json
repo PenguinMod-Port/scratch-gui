@@ -98,7 +98,7 @@
     "redux": "3.7.2",
     "redux-throttle": "0.1.1",
     "scratch-audio": "github:PenguinMod-Port/scratch-audio#develop",
-    "scratch-blocks": "github:PenguinMod-Port/scratch-blocks#develop-builds",
+    "scratch-blocks": "github:PenguinMod-Port/scratch-blocks#develop",
     "scratch-paint": "github:PenguinMod-Port/scratch-paint#develop",
     "scratch-render": "github:PenguinMod-Port/scratch-render#develop",
     "scratch-render-fonts": "github:PenguinMod-Port/scratch-render-fonts#master",
