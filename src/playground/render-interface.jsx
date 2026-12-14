@@ -168,7 +168,7 @@ const Footer = () => (
                             id="tw.feedback"
                         />
                     </a>
-                    <a href="https://github.com/TurboWarp/">
+                    <a href="https://github.com/PenguinMod-Port/">
                         <FormattedMessage
                             defaultMessage="Source Code"
                             description="Link to source code"
