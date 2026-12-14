@@ -10,15 +10,13 @@ import DefaultMonitor from './default-monitor.jsx';
 import LargeMonitor from './large-monitor.jsx';
 import SliderMonitor from '../../containers/slider-monitor.jsx';
 import ListMonitor from '../../containers/list-monitor.jsx';
-import {Theme} from '../../lib/themes/index.js';
-import defaultBlockColors from '../../lib/default-block-colors.js';
 
 import styles from './monitor.css';
 
 // Map category name to color name used in scratch-blocks Blockly.Colours
 const categoryColorMap = {
     data: 'data',
-    sensing: 'sensing',
+    sensing: 'sensing', 
     sound: 'sounds',
     looks: 'looks',
     motion: 'motion',
@@ -34,11 +32,10 @@ const modes = {
     list: ListMonitor
 };
 
-const getCategoryColor = (theme, category) => {
-    // TODO: make this follow editor setting colors
+const getCategoryColor = (settingsStore, category) => {
     return {
-        background: defaultBlockColors[categoryColorMap[category]],
-        text: theme.getStageBlockColors().text
+        background: settingsStore.blockColors[categoryColorMap[category]],
+        text: "#ffffff"
     };
 };
 
@@ -69,8 +66,8 @@ const MonitorComponent = props => (
             >
                 {React.createElement(modes[props.mode], {
                     categoryColor: props.category == "extension"
-                        ? Object.assign(getCategoryColor(props.theme, props.category), props.monitorColor)
-                        : getCategoryColor(props.theme, props.category),
+                        ? Object.assign(getCategoryColor(props.settingsStore, props.category), props.monitorColor)
+                        : getCategoryColor(props.settingsStore, props.category),
                     ...props
                 })}
             </Box>
@@ -166,14 +163,14 @@ MonitorComponent.propTypes = {
     onSetModeToLarge: PropTypes.func,
     onSetModeToSlider: PropTypes.func,
     onSliderPromptOpen: PropTypes.func,
-    theme: PropTypes.instanceOf(Theme).isRequired,
     stageSize: PropTypes.shape({
         width: PropTypes.number,
         height: PropTypes.number,
         widthDefault: PropTypes.number,
         heightDefault: PropTypes.number,
         scale: PropTypes.number
-    }).isRequired
+    }).isRequired,
+    settingsStore: PropTypes.object
 };
 
 MonitorComponent.defaultProps = {
