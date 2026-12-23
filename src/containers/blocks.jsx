@@ -97,6 +97,15 @@ class Blocks extends React.Component {
     constructor (props) {
         super(props);
         this.ScratchBlocks = VMScratchBlocks(props.vm, false);
+        this.ScratchBlocks.Toolbox.registerMenu('extensionControls', [
+            {
+                text: 'Remove Extension',
+                enabled: true,
+                callback: ext => {
+                    props.vm.extensionManager.removeExtension(ext)
+                }
+            }
+        ]);
 
         window.ScratchBlocks = this.ScratchBlocks;
         AddonHooks.blockly = this.ScratchBlocks;
