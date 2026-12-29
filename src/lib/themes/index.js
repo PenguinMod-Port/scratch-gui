@@ -15,6 +15,8 @@ import * as guiAmoled from './gui/amoled';
 import * as blocksThree from './blocks/three';
 import * as blocksHighContrast from './blocks/high-contrast';
 import * as blocksDark from './blocks/dark';
+import * as blocksSketch from './blocks/sketch';
+import * as blocksSketchDark from './blocks/sketch-dark';
 
 const ACCENT_PURPLE = 'purple';
 const ACCENT_BLUE = 'blue';
@@ -47,6 +49,8 @@ const GUI_DEFAULT = GUI_LIGHT;
 const BLOCKS_THREE = 'three';
 const BLOCKS_DARK = 'dark';
 const BLOCKS_HIGH_CONTRAST = 'high-contrast';
+const BLOCKS_SKETCH = 'sketch';
+const BLOCKS_SKETCH_DARK = 'sketch-dark';
 const BLOCKS_DEFAULT = BLOCKS_THREE;
 const defaultBlockColors = blocksThree.blockColors;
 const BLOCKS_MAP = {
@@ -55,7 +59,6 @@ const BLOCKS_MAP = {
         colors: blocksThree.blockColors,
         extensions: blocksThree.extensions,
         colourModifier: blocksThree.colourModifier,
-        textColourModifier: blocksThree.textColourModifier,
         useForStage: true
     },
     [BLOCKS_HIGH_CONTRAST]: {
@@ -63,7 +66,6 @@ const BLOCKS_MAP = {
         colors: defaultsDeep({}, blocksHighContrast.blockColors, defaultBlockColors),
         extensions: blocksHighContrast.extensions,
         colourModifier: blocksHighContrast.colourModifier,
-        textColourModifier: blocksHighContrast.textColourModifier,
         useForStage: true
     },
     [BLOCKS_DARK]: {
@@ -71,7 +73,20 @@ const BLOCKS_MAP = {
         colors: defaultsDeep({}, blocksDark.blockColors, defaultBlockColors),
         extensions: blocksDark.extensions,
         colourModifier: blocksDark.colourModifier,
-        textColourModifier: blocksDark.textColourModifier,
+        useForStage: false
+    },
+    [BLOCKS_SKETCH]: {
+        blocksMediaFolder: 'blocks-media/high-contrast',
+        colors: defaultsDeep({}, blocksSketch.blockColors, defaultBlockColors),
+        extensions: blocksSketch.extensions,
+        colourModifier: blocksSketch.colourModifier,
+        useForStage: false
+    },
+    [BLOCKS_SKETCH_DARK]: {
+        blocksMediaFolder: 'blocks-media/default',
+        colors: defaultsDeep({}, blocksSketchDark.blockColors, defaultBlockColors),
+        extensions: blocksSketchDark.extensions,
+        colourModifier: blocksSketchDark.colourModifier,
         useForStage: false
     }
 };
@@ -146,10 +161,6 @@ class Theme {
     getColourModifier () {
         return BLOCKS_MAP[this.blocks].colourModifier;
     }
-
-    getTextColourModifier () {
-        return BLOCKS_MAP[this.blocks].textColourModifier;
-    }
 }
 
 export {
@@ -172,5 +183,7 @@ export {
     BLOCKS_THREE,
     BLOCKS_DARK,
     BLOCKS_HIGH_CONTRAST,
+    BLOCKS_SKETCH,
+    BLOCKS_SKETCH_DARK,
     BLOCKS_MAP
 };

@@ -7,7 +7,7 @@ import {connect} from 'react-redux';
 import check from './check.svg';
 import dropdownCaret from './dropdown-caret.svg';
 import {MenuItem, Submenu} from '../menu/menu.jsx';
-import {BLOCKS_DARK, BLOCKS_HIGH_CONTRAST, BLOCKS_THREE, Theme} from '../../lib/themes/index.js';
+import {BLOCKS_DARK, BLOCKS_HIGH_CONTRAST, BLOCKS_SKETCH, BLOCKS_SKETCH_DARK, BLOCKS_THREE, Theme} from '../../lib/themes/index.js';
 import {openBlocksThemeMenu, blocksThemeMenuOpen, closeSettingsMenu} from '../../reducers/menus.js';
 import {setTheme} from '../../reducers/theme.js';
 import {persistTheme} from '../../lib/themes/themePersistance.js';
@@ -30,16 +30,28 @@ const options = defineMessages({
         id: 'tw.blockColors.highContrast'
     },
     [BLOCKS_DARK]: {
-        defaultMessage: 'Dark (Beta)',
+        defaultMessage: 'Dark',
         description: 'Name of the dark block colors',
-        id: 'tw.blockColors.dark'
+        id: 'pm.gui.blockColors.dark'
+    },
+    [BLOCKS_SKETCH]: {
+        defaultMessage: 'Sketch',
+        description: 'Name of the sketch block colors',
+        id: 'pm.gui.blockColors.sketch'
+    },
+    [BLOCKS_SKETCH_DARK]: {
+        defaultMessage: 'Sketch (dark)',
+        description: 'Name of the sketch dark block colors',
+        id: 'pm.gui.blockColors.sketchDark'
     }
 });
 
 const icons = {
     [BLOCKS_THREE]: threeIcon,
     [BLOCKS_HIGH_CONTRAST]: highContrastIcon,
-    [BLOCKS_DARK]: darkIcon
+    [BLOCKS_DARK]: darkIcon,
+    [BLOCKS_SKETCH]: threeIcon,
+    [BLOCKS_SKETCH_DARK]: darkIcon
 };
 
 const ThemeIcon = ({id}) => (
@@ -108,7 +120,9 @@ const BlocksThemeMenu = ({
             {[
                 BLOCKS_THREE,
                 BLOCKS_HIGH_CONTRAST,
-                BLOCKS_DARK
+                BLOCKS_DARK,
+                BLOCKS_SKETCH,
+                BLOCKS_SKETCH_DARK
             ].map(i => (
                 <ThemeMenuItem
                     key={i}

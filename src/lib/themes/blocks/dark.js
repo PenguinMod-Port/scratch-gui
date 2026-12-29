@@ -32,17 +32,13 @@ const colourModifier = function(colour) {
     darken(colour, 0.8),
     "#4C4C4C",
     darken(contrast(colour, 1.2), 0.2),
-    darken(contrast(colour, 1.2), 0.5)
+    darken(contrast(colour, 1.2), 0.5),
+    "#ffffffcc"
   ];
-}
-
-const textColourModifier = function(colour) {
-  return "#ffffffcc";
 }
 
 export {
     blockColors,
     extensions,
-    colourModifier,
-    textColourModifier
+    colourModifier
 };
