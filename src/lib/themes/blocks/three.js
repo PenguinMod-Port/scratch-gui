@@ -71,7 +71,7 @@ const blockColors = {
 
 const extensions = {};
 
-const colourModifier = function(colour) {
+const colourModifier = function(colour, textColour) {
   const contrast = (c, amt) => {
     const hsl = hex2hsl(c);
     hsl[2] /= amt;
@@ -86,17 +86,13 @@ const colourModifier = function(colour) {
     colour,
     contrast(colour, 1.1),
     contrast(colour, 1.2),
-    contrast(colour, 1.2)
+    contrast(colour, 1.2),
+    textColour
   ];
-}
-
-const textColourModifier = function(colour) {
-  return colour;
 }
 
 export {
     blockColors,
     extensions,
-    colourModifier,
-    textColourModifier
+    colourModifier
 };

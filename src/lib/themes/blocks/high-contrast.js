@@ -62,16 +62,12 @@ const colourModifier = function(colour) {
     lighten(colour, 0.6),
     lighten(contrast(colour, 1.2), 0.2),
     lighten(colour, 0.8),
+    "#000000"
   ];
-}
-
-const textColourModifier = function(colour) {
-  return "#000000";
 }
 
 export {
     blockColors,
     extensions,
-    colourModifier,
-    textColourModifier,
+    colourModifier
 };

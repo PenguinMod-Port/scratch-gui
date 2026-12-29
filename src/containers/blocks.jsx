@@ -182,11 +182,6 @@ class Blocks extends React.Component {
             this.ScratchBlocks.Block.colourModifier = colourModifier;
         }
 
-        const textColourModifier = this.props.theme.getTextColourModifier();
-        if (textColourModifier) {
-            this.ScratchBlocks.Block.textColourModifier = textColourModifier;
-        }
-
         const workspaceConfig = defaultsDeep({},
             this.props.options,
             {
